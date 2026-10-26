@@ -1,0 +1,49 @@
+# Все параметры пайплайна в одном месте. Меняются только здесь.
+seed: 42
+
+paths:
+  raw_dir: data/raw                 # выгрузка из API Всемирного банка (не изменяется)
+  interim_dir: data/interim         # панель «страна × год × показатели»
+  processed_dir: data/processed     # исходная часть (~60 % наблюдений)
+  incoming_dir: data/incoming       # порции «новых» данных batch_01.csv ...
+  reports_dir: reports
+
+download:
+  source: https://api.worldbank.org/v2   # World Bank Indicators API (WDI / EdStats)
+  years: [2000, 2023]
+  # Показатели системы образования (коды World Bank)
+  indicators:
+    SE.ADT.LITR.ZS: lit_adult          # грамотность взрослых 15+, %
+    SE.XPD.TOTL.GD.ZS: exp_gdp         # госрасходы на образование, % ВВП
+    SE.XPD.TOTL.GB.ZS: exp_gov         # расходы на образование, % всех госрасходов
+    SE.PRE.ENRR: enr_preprim           # охват дошкольным образованием (валовой), %
+    SE.PRM.ENRR: enr_prim              # охват начальным образованием (валовой), %
+    SE.SEC.ENRR: enr_sec               # охват средним образованием (валовой), %
+    SE.TER.ENRR: enr_ter               # охват высшим образованием (валовой), %
+    SE.PRM.CMPT.ZS: compl_prim         # завершение начальной школы, %
+    SE.SEC.CMPT.LO.ZS: compl_lowsec    # завершение неполной средней школы, %
+    SE.PRM.UNER.ZS: out_school         # дети вне школы, % детей начального школьного возраста
+    SE.PRM.ENRL.TC.ZS: ptr_prim        # учеников на одного учителя, начальная школа
+    SE.SEC.ENRL.TC.ZS: ptr_sec         # учеников на одного учителя, средняя школа
+    SE.PRM.TCAQ.ZS: teach_trained      # учителя начальной школы с подготовкой, %
+    SE.ENR.PRSC.FM.ZS: gpi             # гендерный паритет охвата (девочки/мальчики)
+
+split:
+  base_fraction: 0.6   # доля наблюдений (непустых значений) в исходной части
+  n_batches: 4         # число порций новых данных
+
+snapshot:
+  lookback_years: 5    # для «среза» страны берём последнее известное значение не старше 5 лет
+  min_coverage: 0.6    # в кластеризации участвуют страны, у которых известно ≥ 60 % показателей
+
+quality:
+  # допустимые диапазоны значений; вне диапазона значение считается невозможным
+  ranges:
+    percent: [0, 100]              # доли в процентах
+    gross_enrolment: [0, 200]      # валовой охват может превышать 100 % (второгодники, взрослые)
+    pupil_teacher: [1, 150]
+    exp_gdp: [0, 20]
+    exp_gov: [0, 50]
+    gpi: [0.2, 2.0]
+  min_batch_fill: 0.15             # если заполнено меньше 15 % ячеек порции — порция не обрабатывается
+  max_jump_pp: 30                  # скачок показателя за год больше 30 п.п. — предупреждение (смена методики)

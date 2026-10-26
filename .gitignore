@@ -1,0 +1,14 @@
+# Окружение
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Пересоздаётся командой python run.py all
+data/validated/
+
+# Модели и артефакты (появятся в ПР3)
+models/
+mlruns/
+artifacts/

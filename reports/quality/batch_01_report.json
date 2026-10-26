@@ -1,0 +1,66 @@
+{
+  "batch": "batch_01.csv",
+  "n_records": 737,
+  "rules": [
+    {
+      "id": "DQ-01",
+      "requirement": "ключ (country_code, year) уникален и не пуст",
+      "violations": 0,
+      "action": "—",
+      "passed": true
+    },
+    {
+      "id": "DQ-02",
+      "requirement": "есть все ожидаемые показатели",
+      "violations": 0,
+      "action": "—",
+      "passed": true
+    },
+    {
+      "id": "DQ-03",
+      "requirement": "годы порции позже 2014 (нет пересечения с исходной частью)",
+      "violations": 0,
+      "action": "—",
+      "passed": true
+    },
+    {
+      "id": "DQ-04",
+      "requirement": "код относится к стране, а не к региону/группе стран",
+      "violations": 144,
+      "action": "запись исключается, предупреждение",
+      "passed": false
+    },
+    {
+      "id": "DQ-05",
+      "requirement": "значения показателей в допустимых диапазонах",
+      "violations": 1,
+      "action": "значение заменяется пропуском, предупреждение",
+      "passed": false
+    },
+    {
+      "id": "DQ-06",
+      "requirement": "заполнено ≥ 15% ячеек (факт 67.6%)",
+      "violations": 0,
+      "action": "—",
+      "passed": true
+    },
+    {
+      "id": "DQ-07",
+      "requirement": "изменение показателя ≤ 30 п.п. в год",
+      "violations": 13,
+      "action": "предупреждение (возможна смена методики)",
+      "passed": false
+    },
+    {
+      "id": "DQ-08",
+      "requirement": "страна присутствует в исходной части",
+      "violations": 0,
+      "action": "—",
+      "passed": true
+    }
+  ],
+  "status": "accepted",
+  "n_excluded": 144,
+  "n_valid": 593,
+  "fill_share": 0.6759
+}

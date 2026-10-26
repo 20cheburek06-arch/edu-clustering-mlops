@@ -1,0 +1,48 @@
+{
+  "cutoff_year": 2014,
+  "base": {
+    "years": [
+      2000,
+      2014
+    ],
+    "rows": 3534,
+    "countries": 206,
+    "values": 25074
+  },
+  "batch_01.csv": {
+    "years": [
+      2015,
+      2017
+    ],
+    "rows": 737,
+    "countries": 202,
+    "values": 5612
+  },
+  "batch_02.csv": {
+    "years": [
+      2018,
+      2019
+    ],
+    "rows": 482,
+    "countries": 197,
+    "values": 3371
+  },
+  "batch_03.csv": {
+    "years": [
+      2020,
+      2021
+    ],
+    "rows": 483,
+    "countries": 196,
+    "values": 3023
+  },
+  "batch_04.csv": {
+    "years": [
+      2022,
+      2023
+    ],
+    "rows": 480,
+    "countries": 197,
+    "values": 2528
+  }
+}

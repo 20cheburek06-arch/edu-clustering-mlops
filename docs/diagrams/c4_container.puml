@@ -1,0 +1,38 @@
+@startuml c4_container
+!include <C4/C4_Container>
+skinparam defaultFontName "DejaVu Sans"
+LAYOUT_LEFT_RIGHT()
+title Диаграмма контейнеров (C4, уровень 2)
+
+Person(analyst, "Аналитик / эксперт")
+Person(mleng, "ML-инженер")
+System_Ext(wb, "World Bank API", "Показатели по годам")
+
+System_Boundary(sys, "Система кластеризации стран") {
+  Container(sched, "Планировщик", "Makefile / Airflow", "Запуск обновления раз в год или вручную")
+  Container(ingest, "Модуль загрузки", "Python, requests", "Скачивает новую выгрузку, сохраняет порцию")
+  Container(pipeline, "Пайплайн подготовки данных", "Python, pandas", "Проверка качества, очистка, срез «профиль страны», признаки")
+  Container(ml, "ML-модуль", "scikit-learn", "PCA, K-Means / иерархическая / DBSCAN; назначение кластеров")
+  Container(mlflow, "Трекинг экспериментов", "MLflow", "Параметры, метрики (силуэт), версии моделей")
+  Container(kpi, "Модуль расчёта показателей", "Python, pandas", "Пересчёт ключевых показателей по обновлению")
+  Container(api, "API", "FastAPI", "Кластер и профиль страны по запросу")
+  Container(dash, "Дашборд", "Streamlit, Plotly", "Карта мира по кластерам, профили, динамика")
+  ContainerDb(files, "Хранилище данных", "data/ + Git / DVC", "Выгрузки, панель, порции, отчёты проверки")
+  ContainerDb(db, "БД результатов", "SQLite", "Кластеры стран по годам, значения показателей")
+}
+
+Rel(sched, ingest, "Запускает")
+Rel(ingest, wb, "Запрос показателей", "HTTPS")
+Rel(ingest, files, "Сохраняет порцию")
+Rel(ingest, pipeline, "Запускает обработку")
+Rel(pipeline, files, "Читает / пишет")
+Rel(pipeline, ml, "Матрица признаков")
+Rel(ml, mlflow, "Загружает модель, логирует метрики")
+Rel(ml, db, "Метки кластеров")
+Rel(kpi, db, "Читает метки, пишет показатели")
+Rel(dash, db, "Читает")
+Rel(api, db, "Читает")
+Rel(analyst, dash, "Просмотр", "HTTP")
+Rel(mleng, pipeline, "python run.py", "CLI")
+Rel(mleng, mlflow, "Сравнение экспериментов", "HTTP")
+@enduml

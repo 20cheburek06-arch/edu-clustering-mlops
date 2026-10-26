@@ -1,0 +1,48 @@
+@startuml uml_sequence
+skinparam defaultFontName "DejaVu Sans"
+autonumber
+title Диаграмма последовательности: обработка новой годовой выгрузки
+
+participant "Планировщик" as sch
+participant "Модуль загрузки" as ing
+participant "World Bank API" as wb
+participant "Пайплайн подготовки" as pipe
+database "Хранилище данных" as fs
+participant "ML-модуль" as ml
+participant "MLflow" as mf
+participant "Расчёт показателей" as kpi
+database "БД результатов" as db
+participant "Дашборд" as dash
+actor "Аналитик" as an
+
+sch -> ing : запуск обновления (новая публикация)
+ing -> wb : GET показатели за новые годы
+wb --> ing : JSON (страна × показатель × год)
+ing -> fs : сохранить порцию batch_NN
+ing -> pipe : обработать(batch_NN)
+pipe -> pipe : проверка качества DQ-01…DQ-08
+alt критическое нарушение (DQ-01, DQ-02, DQ-03, DQ-06)
+  pipe -> fs : отчёт о проверке (rejected)
+  pipe --> sch : порция отклонена, уведомление
+else порция принята
+  pipe -> fs : отчёт + очищенная порция
+  pipe -> fs : прочитать историю (панель)
+  pipe -> pipe : срез «профиль страны» на новый год,\nзаполнение и стандартизация сохранёнными параметрами
+  pipe -> ml : назначить кластеры(матрица признаков)
+  ml -> mf : загрузить текущую модель (PCA + K-Means)
+  mf --> ml : модель
+  ml -> ml : predict, силуэт
+  ml -> mf : записать метрики обновления
+  ml -> db : метки кластеров стран на год
+  pipe -> kpi : пересчитать показатели
+  kpi -> db : прочитать метки текущего и прошлого года
+  kpi -> db : записать показатели (сменили кластер, силуэт, …)
+  opt доля сменивших кластер > 20 % или силуэт упал
+    kpi --> sch : сигнал на переобучение
+  end
+end
+an -> dash : открыть карту кластеров
+dash -> db : запросить метки и показатели
+db --> dash : данные
+dash --> an : карта, профили, динамика
+@enduml

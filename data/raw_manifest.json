@@ -1,0 +1,39 @@
+{
+  "source": "https://api.worldbank.org/v2",
+  "downloaded": "2026-10-26T17:46:01",
+  "years": [
+    2000,
+    2023
+  ],
+  "indicators": {
+    "SE.ADT.LITR.ZS": "lit_adult",
+    "SE.XPD.TOTL.GD.ZS": "exp_gdp",
+    "SE.XPD.TOTL.GB.ZS": "exp_gov",
+    "SE.PRE.ENRR": "enr_preprim",
+    "SE.PRM.ENRR": "enr_prim",
+    "SE.SEC.ENRR": "enr_sec",
+    "SE.TER.ENRR": "enr_ter",
+    "SE.PRM.CMPT.ZS": "compl_prim",
+    "SE.SEC.CMPT.LO.ZS": "compl_lowsec",
+    "SE.PRM.UNER.ZS": "out_school",
+    "SE.PRM.ENRL.TC.ZS": "ptr_prim",
+    "SE.SEC.ENRL.TC.ZS": "ptr_sec",
+    "SE.PRM.TCAQ.ZS": "teach_trained",
+    "SE.ENR.PRSC.FM.ZS": "gpi"
+  },
+  "files": [
+    {
+      "name": "wb_education_long.csv",
+      "rows": 89376,
+      "bytes": 5220088,
+      "md5": "26af0df203e51074961144dac1d461e6"
+    },
+    {
+      "name": "wb_countries.csv",
+      "rows": 296,
+      "bytes": 18908,
+      "md5": "12e79b6473e0161f0d4f9348ec301c88"
+    }
+  ],
+  "non_empty_values": 52132
+}

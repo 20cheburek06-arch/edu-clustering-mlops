@@ -1,0 +1,40 @@
+@startuml uml_usecase
+skinparam defaultFontName "DejaVu Sans"
+left to right direction
+skinparam packageStyle rectangle
+title Диаграмма вариантов использования
+
+actor "Аналитик департамента" as an
+actor "Эксперт по образованию" as ex
+actor "ML-инженер" as ml
+actor "Планировщик" as sch <<система>>
+
+rectangle "Система кластеризации стран" {
+  usecase "Загрузить новую годовую выгрузку" as UC1
+  usecase "Проверить качество выгрузки" as UC2
+  usecase "Назначить страны кластерам" as UC3
+  usecase "Пересчитать ключевые показатели" as UC4
+  usecase "Просмотреть карту кластеров" as UC5
+  usecase "Изучить профиль кластера и страны" as UC6
+  usecase "Посмотреть, какие страны сменили кластер" as UC7
+  usecase "Сопоставить кластеры с экспертной типологией" as UC8
+  usecase "Переобучить модель, выбрать число кластеров" as UC9
+  usecase "Просмотреть отчёт о качестве данных" as UC10
+  usecase "Получить кластер страны по запросу (API)" as UC11
+}
+
+sch --> UC1
+ml --> UC1
+UC1 ..> UC2 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+an --> UC5
+an --> UC6
+an --> UC7
+an --> UC11
+ex --> UC8
+ex --> UC6
+ml --> UC9
+ml --> UC10
+UC9 ..> UC2 : <<include>>
+@enduml
