@@ -1,0 +1,14 @@
+{
+  "n_train": 144,
+  "n_test": 35,
+  "n_features_total": 24,
+  "pca_components": 6,
+  "explained_variance": 0.8916086328559442,
+  "hopkins": 0.24605402548245317,
+  "silhouette_kmeans_k4": 0.4764844287898859,
+  "silhouette_base_features": 0.45370698649189795,
+  "stability_kmeans": 0.8701860660228582,
+  "income_typology_silhouette": 0.3712276149569191,
+  "n_experiments": 19,
+  "repeatable": true
+}

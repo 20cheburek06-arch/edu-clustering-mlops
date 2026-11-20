@@ -1,0 +1,25 @@
+{
+  "source": "World Bank Indicators API (Education Statistics / World Development Indicators)",
+  "url_template": "https://api.worldbank.org/v2/country/all/indicator/{code}?date=2000:2023&format=json&per_page=1000",
+  "years": [2000, 2023],
+  "n_countries": 179,
+  "n_indicators": 14,
+  "indicators": [
+    "SE.ADT.LITR.ZS",
+    "SE.XPD.TOTL.GD.ZS",
+    "SE.XPD.TOTL.GB.ZS",
+    "SE.PRE.ENRR",
+    "SE.PRM.ENRR",
+    "SE.SEC.ENRR",
+    "SE.TER.ENRR",
+    "SE.PRM.CMPT.ZS",
+    "SE.SEC.CMPT.LO.ZS",
+    "SE.PRM.UNER.ZS",
+    "SE.PRM.ENRL.TC.ZS",
+    "SE.SEC.ENRL.TC.ZS",
+    "SE.TOT.TCHR.PCT",
+    "UIS.GPI"
+  ],
+  "download_date": "2026-11-20",
+  "notes": "В ПР № 3 используется синтетический набор, воспроизводящий характеристики реальных данных (179 стран, 14 показателей, средняя заполненность 86 %). Скрипт выгрузки download_wb.py запускается в рабочей системе с доступом к сети."
+}

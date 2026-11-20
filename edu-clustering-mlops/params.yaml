@@ -1,0 +1,58 @@
+# Параметры проекта edu-clustering-mlops
+
+seed: 42                 # фиксация случайности для воспроизводимости
+
+data:
+  n_countries: 179       # число стран в синтетической панели
+  fill_ratio: 0.86       # целевая средняя заполненность признаков
+  train_ratio: 0.80      # доля обучающей выборки
+  years: [2000, 2023]   # диапазон годов выгрузки из World Bank API
+
+features:
+  numeric:
+    - lit_adult
+    - exp_gdp
+    - exp_gov
+    - enr_preprim
+    - enr_prim
+    - enr_sec
+    - enr_ter
+    - compl_prim
+    - compl_lowsec
+    - out_school
+    - ptr_prim
+    - ptr_sec
+    - teach_trained
+    - gpi
+  new:
+    - dropout_gap           # enr_prim - compl_prim
+    - tertiary_transition   # enr_ter / enr_sec
+    - trained_teacher_load  # ptr_prim / (teach_trained/100)
+    - gender_gap            # |gpi - 1|
+    - log_out_school        # log1p(out_school)
+    - log_ptr_prim          # log1p(ptr_prim)
+    - log_ptr_sec           # log1p(ptr_sec)
+    - shortfall_lit_adult   # log1p(100 - lit_adult)
+    - shortfall_compl_prim   # log1p(100 - compl_prim)
+    - shortfall_teach_trained # log1p(100 - teach_trained)
+
+preprocess:
+  scaler: StandardScaler
+  pca_n_components: 6       # объясняет ~89 % дисперсии
+  impute_strategy: median
+
+models:
+  kmeans:
+    n_clusters: 4
+    n_init: 10
+  gmm:
+    n_components: 4
+    covariance_type: full
+  dbscan:
+    eps: 2.5
+    min_samples: 5
+
+validation:
+  bootstrap_iters: 50     # число бутстрэп-выборок для устойчивости
+  ari_threshold: 0.80     # порог устойчивости (требование N-04)
+  silhouette_threshold: 0.25  # порог качества (требование N-04)

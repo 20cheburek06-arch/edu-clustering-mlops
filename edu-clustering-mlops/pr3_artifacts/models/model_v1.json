@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "trained": "2026-11-20",
+  "data": "synthetic panel (179 стран, 14 показателей + 10 новых)",
+  "algorithm": "KMeans(n_clusters=4, n_init=10, random_state=42)",
+  "cv_silhouette": 0.4764844287898859,
+  "bootstrap_ari_mean": 0.8701860660228582,
+  "n_features": 24,
+  "n_pca_components": 6,
+  "explained_variance": 0.8916086328559442,
+  "hopkins_statistic": 0.24605402548245317
+}
