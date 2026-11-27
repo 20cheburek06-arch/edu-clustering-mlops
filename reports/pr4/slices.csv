@@ -1,0 +1,5 @@
+slice,group,n,mean_silhouette,silhouette,db,ch
+income_group,High,13,0.5360769237432658,,,
+income_group,Low,6,0.5807377710644527,,,
+income_group,Lower middle,7,0.5382385311087324,,,
+income_group,Upper middle,9,0.44091672180742797,,,
